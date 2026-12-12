@@ -2,6 +2,10 @@
 
 All notable changes to **Zap (闪电台)** are documented here.
 
+## 车机版 car.1
+
+- 新增独立安装的车机版。横屏可直接点按节目单、换台和播放控制，保留系统导航，返回桌面时停止播放。
+
 ## [0.2.4-beta.1] - 2026-12-11
 
 ### 新增与重磅升级 / Highlights

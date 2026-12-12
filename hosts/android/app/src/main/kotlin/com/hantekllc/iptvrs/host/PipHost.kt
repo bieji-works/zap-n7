@@ -49,7 +49,7 @@ class PipHost(
 
     /** The window is available here: never on a TV. */
     private val supported =
-        !tv &&
+        BuildConfig.BUILD_TYPE != "car" && !tv &&
             activity.packageManager
                 .hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
 
@@ -228,6 +228,11 @@ class PipHost(
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         val pending = PendingIntent.getBroadcast(activity, code, intent, flags)
         return RemoteAction(Icon.createWithResource(activity, icon), title, title, pending)
+    }
+
+    /** Car transport buttons change the stream even when the guide has focus. */
+    internal fun channel(button: PipButton) {
+        main?.emit(PlayerEvent.PipAction(button.wire))
     }
 
     /** The window's buttons, while it is open. */

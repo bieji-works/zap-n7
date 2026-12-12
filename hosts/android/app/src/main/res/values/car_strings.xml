@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chinese controls for the dedicated DiLink build. -->
+<resources>
+    <string translatable="false" name="car_app_name">闪电台车机版</string>
+    <string translatable="false" name="car_back">返回</string>
+    <string translatable="false" name="car_guide">节目单</string>
+    <string translatable="false" name="car_previous">上一台</string>
+    <string translatable="false" name="car_play_pause">播放 / 暂停</string>
+    <string translatable="false" name="car_next">下一台</string>
+    <string translatable="false" name="car_collapse">收起</string>
+    <string translatable="false" name="car_expand">控制栏</string>
+</resources>

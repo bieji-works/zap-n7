@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
@@ -43,6 +44,7 @@ import dev.nshtv.RemoteKeys
 open class TvActivity : Activity() {
     private lateinit var nsh: NshView
     private var hostMounted = false
+    private var carControls: CarControls? = null
 
     /** The mounted players (multiview mounts more than one). */
     private val players = LinkedHashSet<PlayerComponent>()
@@ -104,7 +106,16 @@ open class TvActivity : Activity() {
                 if (!started) it.background()
             }
         }
-        setContentView(nsh)
+        if (BuildConfig.BUILD_TYPE == "car") {
+            volumeControlStream = AudioManager.STREAM_MUSIC
+            val controls = CarControls(this, nsh, state?.getBoolean("carControlsCollapsed") == true, pip::channel) {
+                if (!nsh.handleBack()) finish()
+            }
+            carControls = controls
+            setContentView(controls)
+        } else {
+            setContentView(nsh)
+        }
         immersive()
         nsh.handleNotificationIntent(intent)
         if (state == null) nsh.handleUrlSchemeIntent(intent)
@@ -231,7 +242,7 @@ open class TvActivity : Activity() {
     private fun updatePhoneOrientation(phone: Boolean) {
         val windowed = isInMultiWindowMode || isInPictureInPictureMode
         val wanted =
-            if (phone && !windowed) {
+            if ((phone || BuildConfig.BUILD_TYPE == "car") && !windowed) {
                 ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE
             } else {
                 ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
@@ -250,7 +261,7 @@ open class TvActivity : Activity() {
 
     private fun updateSystemBarAppearance(config: Configuration) {
         val night = config.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        val light = night != Configuration.UI_MODE_NIGHT_YES
+        val light = BuildConfig.BUILD_TYPE != "car" && night != Configuration.UI_MODE_NIGHT_YES
         val controller = WindowCompat.getInsetsController(window, window.decorView)
         controller.isAppearanceLightStatusBars = light
         controller.isAppearanceLightNavigationBars = light
@@ -259,6 +270,7 @@ open class TvActivity : Activity() {
     /** Hides the status and navigation bars; a swipe shows them briefly. */
     @Suppress("DEPRECATION")
     private fun immersive() {
+        if (BuildConfig.BUILD_TYPE == "car") return
         if (Build.VERSION.SDK_INT >= 30) {
             val c = window.insetsController ?: return
             c.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -274,6 +286,11 @@ open class TvActivity : Activity() {
                     or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
             )
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        carControls?.let { outState.putBoolean("carControlsCollapsed", it.collapsed) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -305,6 +322,17 @@ open class TvActivity : Activity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val editing = currentFocus is EditText
+        if (hostMounted && carControls != null && !editing) {
+            val button = when (event.keyCode) {
+                KeyEvent.KEYCODE_MEDIA_PREVIOUS -> PipButton.PREVIOUS
+                KeyEvent.KEYCODE_MEDIA_NEXT -> PipButton.NEXT
+                else -> null
+            }
+            if (button != null) {
+                if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) pip.channel(button)
+                return true
+            }
+        }
         val translated = if (editing) event else RemoteKeys.translate(event)
         return super.dispatchKeyEvent(translated) || (!editing && RemoteKeys.appOwned(event.keyCode))
     }

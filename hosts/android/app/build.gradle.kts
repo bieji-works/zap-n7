@@ -106,6 +106,13 @@ android {
                 else -> null
             }
         }
+        create("car") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".car"
+            versionNameSuffix = "-car.1"
+            signingConfig = signingConfigs.findByName("distribution") ?: signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
         // Same package identity and signing pipeline, distinct distribution actions.
         create("directRelease") {
             initWith(getByName("release"))
@@ -125,6 +132,10 @@ android {
             matchingFallbacks += listOf("release")
         }
     }
+
+    val carRuntime = rootProject.file("../../target/car-input/runtime")
+    sourceSets["car"].jniLibs.srcDir(File(carRuntime, "lib"))
+    sourceSets["car"].assets.srcDir(File(carRuntime, "assets"))
 
     sourceSets["main"].java.srcDirs("src/main/kotlin", "src/main/java", nshJava)
     sourceSets["main"].jniLibs.srcDirs(File(nshOut, "jniLibs"))
