@@ -108,7 +108,7 @@ open class TvActivity : Activity() {
         }
         if (BuildConfig.BUILD_TYPE == "car") {
             volumeControlStream = AudioManager.STREAM_MUSIC
-            val controls = CarControls(this, nsh, state?.getBoolean("carControlsCollapsed") == true, pip::channel, ::immersive) {
+            val controls = CarControls(this, nsh, state?.getBoolean("carControlsCollapsed") == true, pip::channel, ::immersive, { CarAbout(this).show() }) {
                 if (!nsh.handleBack()) finish()
             }
             carControls = controls
@@ -121,6 +121,7 @@ open class TvActivity : Activity() {
         if (state == null) nsh.handleUrlSchemeIntent(intent)
         nsh.runRustApp("nsh")
         hostMounted = true
+        if (BuildConfig.BUILD_TYPE == "car") CarAbout(this).onStart()
         mark("rust app started")
     }
 

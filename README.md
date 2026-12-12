@@ -1,3 +1,13 @@
+# 闪电台 Android 适配
+
+闪电台是基于 [Zap](https://github.com/joeseesun/zap) 的 Android 横屏触控适配，提供直播频道、全屏播放、频道切换及 GitHub 在线更新。项目与比亚迪、腾势及内容提供方没有官方关联。
+
+本软件基于 Zap 和 Patina IPTV，遵循 AGPL-3.0 许可，相关版权及第三方许可见 LICENSE 和 THIRD_PARTY_NOTICES.md。频道和节目来自第三方，其版权、内容与可用性由各自提供方负责，使用者应确认播放权限并遵守适用法律。驾驶员行车时请勿观看视频或操作屏幕，请在驻车时操作。软件按现状提供，安装与更新由用户自主选择。
+
+Android 0.0.1 安装包见本仓库 Releases。应用内“关于”提供更新检查、协议和项目来源。直播源可用性及车载设备兼容性因环境而异。
+
+## 基于 Zap 的原始项目说明
+
 <div align="center">
 
 <img src="art/icon/banner.svg" width="760" alt="Zap 闪电台 — 跨平台开源电视直播与全球电台播放器" />

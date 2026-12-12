@@ -29,6 +29,7 @@ internal class CarControls(
     initiallyCollapsed: Boolean,
     channel: (PipButton) -> Unit,
     private val fullscreenChanged: () -> Unit,
+    about: () -> Unit,
     back: () -> Unit,
 ) : FrameLayout(context) {
     var collapsed = initiallyCollapsed
@@ -59,6 +60,7 @@ internal class CarControls(
         add(R.string.car_play_pause) { press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) }
         add(R.string.car_next) { channel(PipButton.NEXT) }
         add(R.string.car_collapse) { showControls(false) }
+        add(R.string.car_about, about)
         strip.isFillViewport = true
         strip.isHorizontalScrollBarEnabled = false
         strip.addView(row)

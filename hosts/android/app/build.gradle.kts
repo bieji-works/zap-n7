@@ -109,7 +109,7 @@ android {
         create("car") {
             initWith(getByName("release"))
             applicationIdSuffix = ".car"
-            versionNameSuffix = "-car.2"
+            versionNameSuffix = ""
             signingConfig = signingConfigs.findByName("distribution") ?: signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
@@ -159,7 +159,10 @@ android {
 
 androidComponents {
     onVariants(selector().withBuildType("car")) { variant ->
-        variant.outputs.forEach { it.versionCode.set(appVersionCode + 1) }
+        variant.outputs.forEach {
+            it.versionCode.set(appVersionCode + 2)
+            it.versionName.set("0.0.1")
+        }
     }
     beforeVariants { variant ->
         if (validationAppId != disposableAppId || variant.buildType != "debug") {
