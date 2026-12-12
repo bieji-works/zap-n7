@@ -7,6 +7,6 @@
     <string translatable="false" name="car_previous">上一台</string>
     <string translatable="false" name="car_play_pause">播放 / 暂停</string>
     <string translatable="false" name="car_next">下一台</string>
-    <string translatable="false" name="car_collapse">收起</string>
+    <string translatable="false" name="car_collapse">全屏</string>
     <string translatable="false" name="car_expand">控制栏</string>
 </resources>

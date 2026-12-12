@@ -28,6 +28,7 @@ internal class CarControls(
     private val content: NshView,
     initiallyCollapsed: Boolean,
     channel: (PipButton) -> Unit,
+    private val fullscreenChanged: () -> Unit,
     back: () -> Unit,
 ) : FrameLayout(context) {
     var collapsed = initiallyCollapsed
@@ -78,6 +79,7 @@ internal class CarControls(
         collapsed = !visible
         strip.visibility = if (visible) View.VISIBLE else View.GONE
         expand.visibility = if (visible) View.GONE else View.VISIBLE
+        fullscreenChanged()
     }
 
     private fun button(label: Int, click: () -> Unit) = Button(context).apply {

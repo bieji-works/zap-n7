@@ -367,8 +367,8 @@ class PlayerComponent(
             .setBufferDurationsMs(
                 DefaultLoadControl.DEFAULT_MIN_BUFFER_MS,
                 DefaultLoadControl.DEFAULT_MAX_BUFFER_MS,
-                START_BUFFER_MS,
-                START_BUFFER_AFTER_STALL_MS,
+                if (BuildConfig.BUILD_TYPE == "car") 5_000 else START_BUFFER_MS,
+                if (BuildConfig.BUILD_TYPE == "car") 10_000 else START_BUFFER_AFTER_STALL_MS,
             ).build()
 
     /** The viewer's choices on the stream's current tracks. */
@@ -891,7 +891,7 @@ class PlayerComponent(
             builder.setLiveConfiguration(
                 MediaItem.LiveConfiguration
                     .Builder()
-                    .setMinOffsetMs(LIVE_MIN_OFFSET_MS)
+                    .setMinOffsetMs(if (BuildConfig.BUILD_TYPE == "car") 20_000L else LIVE_MIN_OFFSET_MS)
                     .build(),
             )
         }

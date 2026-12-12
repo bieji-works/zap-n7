@@ -108,7 +108,7 @@ open class TvActivity : Activity() {
         }
         if (BuildConfig.BUILD_TYPE == "car") {
             volumeControlStream = AudioManager.STREAM_MUSIC
-            val controls = CarControls(this, nsh, state?.getBoolean("carControlsCollapsed") == true, pip::channel) {
+            val controls = CarControls(this, nsh, state?.getBoolean("carControlsCollapsed") == true, pip::channel, ::immersive) {
                 if (!nsh.handleBack()) finish()
             }
             carControls = controls
@@ -270,7 +270,14 @@ open class TvActivity : Activity() {
     /** Hides the status and navigation bars; a swipe shows them briefly. */
     @Suppress("DEPRECATION")
     private fun immersive() {
-        if (BuildConfig.BUILD_TYPE == "car") return
+        if (BuildConfig.BUILD_TYPE == "car" && carControls?.collapsed != true) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                window.insetsController?.show(WindowInsets.Type.systemBars())
+            } else {
+                window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            }
+            return
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             val c = window.insetsController ?: return
             c.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

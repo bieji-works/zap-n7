@@ -109,7 +109,7 @@ android {
         create("car") {
             initWith(getByName("release"))
             applicationIdSuffix = ".car"
-            versionNameSuffix = "-car.1"
+            versionNameSuffix = "-car.2"
             signingConfig = signingConfigs.findByName("distribution") ?: signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
@@ -158,6 +158,9 @@ android {
 }
 
 androidComponents {
+    onVariants(selector().withBuildType("car")) { variant ->
+        variant.outputs.forEach { it.versionCode.set(appVersionCode + 1) }
+    }
     beforeVariants { variant ->
         if (validationAppId != disposableAppId || variant.buildType != "debug") {
             variant.androidTest.enable = false
