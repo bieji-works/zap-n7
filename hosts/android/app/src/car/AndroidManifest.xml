@@ -3,7 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application android:label="@string/car_app_name" android:appCategory="video"
-        tools:replace="android:label">
+        android:extractNativeLibs="true"
+        tools:replace="android:label,android:extractNativeLibs">
         <provider android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.updates"
             android:exported="false" android:grantUriPermissions="true">

@@ -159,9 +159,11 @@ android {
 
 androidComponents {
     onVariants(selector().withBuildType("car")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(listOf("**/armeabi-v7a/**", "**/x86_64/**"))
+        variant.packaging.jniLibs.useLegacyPackaging.set(true)
         variant.outputs.forEach {
-            it.versionCode.set(appVersionCode + 2)
-            it.versionName.set("0.0.1")
+            it.versionCode.set(appVersionCode + 3)
+            it.versionName.set("0.0.2")
         }
     }
     beforeVariants { variant ->

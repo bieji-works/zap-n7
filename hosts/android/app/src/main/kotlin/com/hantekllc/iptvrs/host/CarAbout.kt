@@ -76,7 +76,7 @@ internal class CarAbout(private val activity: Activity) {
                 setOnClickListener { click() }
             })
         }
-        text("闪电台 0.0.1", 22f)
+        text("闪电台 ${BuildConfig.VERSION_NAME}", 22f)
         text("基于 joeseesun/zap 和 Patina IPTV，遵循 AGPL-3.0 开源协议。")
         button("检查在线更新") { checkUpdate(manual = true) }
         column.addView(android.widget.Switch(activity).apply {
